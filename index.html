@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoneyMind</title>
+<meta name="description" content="MoneyMind tracks expenses, budgets, and savings goals in your browser.">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/moneymind-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/moneymind-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-top"><div class="brand"><img class="logo mm-mark" alt="" width="32" height="32" src="assets/moneymind-96.png"><b>MoneyMind</b></div><button class="icon mobile-drawer-close" type="button" aria-label="Close menu" data-act="menu">×</button></div>
+    <nav id="nav"></nav>
+    <div class="sb-meter" id="sbMeter" data-act="go" data-id="budgets" role="button" tabindex="0"></div>
+    <div class="profile" id="profileBox">
+      <button class="me" data-act="pmenu" aria-expanded="false"><span class="avatar" id="sbAvatar"></span><span class="who"><b id="sbName"></b></span><span class="chev">⌄</span></button>
+      <div class="pdrop"><div class="pin">
+        <button data-act="go" data-id="profile">Profile</button>
+        <button data-act="go" data-id="settings">Settings</button>
+        <button data-act="privacy">Privacy mode</button>
+        <button data-act="theme">Theme</button>
+        <button data-act="lang">Language</button>
+        <button class="dng" data-act="reset">Reset everything</button>
+      </div></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" data-act="menu"></div>
+  <div class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><img class="logo mm-mark" alt="" width="32" height="32" src="assets/moneymind-96.png"><b>MoneyMind</b></div>
+      <button class="icon burger" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <button class="search" data-act="palette" type="button" aria-label="Search or run a command"><span class="search-glyph" aria-hidden="true"></span><span class="search-label">Search or run a command</span><kbd id="searchKey" aria-hidden="true">Ctrl K</kbd></button>
+      <div class="tb-r">
+        <button class="icon" id="privacyToggle" data-act="privacy" aria-label="Toggle privacy mode" title="Privacy mode">👁</button>
+        <button class="icon toolbar-reset" data-act="reset" aria-label="Reset everything" title="Reset everything">↺</button>
+        <button class="icon" id="langToggle" data-act="lang" aria-label="Language" title="Language">UA</button>
+        <button class="icon" data-act="theme" aria-label="Toggle theme" title="Theme">◐</button>
+        <button class="btn primary global-new" type="button" data-act="newTx" aria-label="New transaction" aria-keyshortcuts="N"><span aria-hidden="true">+</span><span class="hide-s">New transaction</span></button>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Main navigation">
+  <button type="button" data-act="go" data-id="dashboard"><i aria-hidden="true"></i><span>Dashboard</span></button>
+  <button type="button" data-act="go" data-id="transactions"><i aria-hidden="true"></i><span>Transactions</span></button>
+  <button type="button" data-act="go" data-id="budgets"><i aria-hidden="true"></i><span>Budgets</span></button>
+  <button type="button" class="mobile-more" data-act="menu" aria-expanded="false" aria-controls="sidebar"><i aria-hidden="true">···</i><span>More</span></button>
+</nav>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="overlay" class="overlay" hidden></div>
+<div id="toasts"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/state.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+<script src="js/language.js"></script>
+<script src="js/start.js"></script>
+<script src="js/interactions.js"></script>
+</body>
+</html>
