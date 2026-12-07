@@ -93,7 +93,7 @@ V.dashboard.after = () => {
   const nwGrad = () => 'rgba(0,0,0,0)';
   const show = (i, fast, pop) => {
     const { ser, vals } = nw, v = vals[i], d = ser[i].d, first = vals[0], nv = $('#nwVal');
-    if (i === vals.length - 1) { const str = fmt(v, 4), pv = rollCache.nwVal; if (nv.dataset.rollingValue === undefined) nv.dataset.rollingValue = pv !== undefined && pv !== str ? pv : (pv === str ? '' : str.replace(/\d/g, '0')); setRollingNumber(nv, str, fast); rollCache.nwVal = str; } else setRollingNumber(nv, fmt(v, 2), true);
+    if (i === vals.length - 1) { const str = fmt(v, mobileLayout() ? 2 : 4), pv = rollCache.nwVal; if (nv.dataset.rollingValue === undefined) nv.dataset.rollingValue = pv !== undefined && pv !== str ? pv : (pv === str ? '' : str.replace(/\d/g, '0')); setRollingNumber(nv, str, fast); rollCache.nwVal = str; } else setRollingNumber(nv, fmt(v, 2), true);
     $('#nwLbl').textContent = i === vals.length - 1 ? 'Net worth' : d.toLocaleDateString(LOC(), { month: 'short', day: 'numeric', year: 'numeric' });
     const ch = v - first, pc = first ? ch / first * 100 : 0; $('#nwChg').innerHTML = `<span class="pill ${ch >= 0 ? 'up' : 'down'}${pop && animOK() ? ' pop' : ''}">${ch >= 0 ? '+' : '-'}${fmt(Math.abs(ch))} (${Math.abs(pc).toFixed(2)}%)</span>`;
   };

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/phone.css">
 </head>
 <body>
 <div class="app">
@@ -50,6 +51,7 @@
 <nav class="mobile-nav" id="mobileNav" aria-label="Main navigation">
   <button type="button" data-act="go" data-id="dashboard"><i aria-hidden="true"></i><span>Dashboard</span></button>
   <button type="button" data-act="go" data-id="transactions"><i aria-hidden="true"></i><span>Transactions</span></button>
+  <button type="button" class="mobile-add" data-act="newTx" aria-label="New transaction"><span aria-hidden="true">+</span></button>
   <button type="button" data-act="go" data-id="budgets"><i aria-hidden="true"></i><span>Budgets</span></button>
   <button type="button" class="mobile-more" data-act="menu" aria-expanded="false" aria-controls="sidebar"><i aria-hidden="true">···</i><span>More</span></button>
 </nav>
@@ -65,5 +67,6 @@
 <script src="js/language.js"></script>
 <script src="js/start.js"></script>
 <script src="js/interactions.js"></script>
+<script src="js/phone-viewport.js"></script>
 </body>
 </html>
